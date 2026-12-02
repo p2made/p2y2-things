@@ -20,23 +20,32 @@
 
 namespace p2m\internal\helpers;
 
-use yii\base\InvalidConfigException;
+use Yii;
 
 abstract class P2IconFactory
 {
-	public const SIZE_PREFIX = 'fs';
+	/**
+	 * Subclasses must set this to 'bi', 'ec' or 'fi'
+	 * @var string
+	 */
+	protected static string $cssPrefix;
+	protected static string $sizePrefix = 'fs';
+	protected static ?int $defaultSize  = null;
+
+	abstract protected static function iconClass(): string;
+	abstract protected static function assetClass(): string;
 
 	/*
 	 * Role constants
 	 */
-	public const IMG                   = 'img';
-	public const PRESENTATION          = 'presentation';
-	public const NONE                  = 'none';
-	public const BUTTON                = 'button';
-	public const LINK                  = 'link';
-	public const STATUS                = 'status';
-	public const ALERT                 = 'alert';
-	public const NOTE                  = 'note';
+	public const ROLE_IMG              = 'img';
+	public const ROLE_PRESENTATION     = 'presentation';
+	public const ROLE_NONE             = 'none';
+	public const ROLE_BUTTON           = 'button';
+	public const ROLE_LINK             = 'link';
+	public const ROLE_STATUS           = 'status';
+	public const ROLE_ALERT            = 'alert';
+	public const ROLE_NOTE             = 'note';
 
 	/*
 	 * Boostrap primary colour constants
@@ -225,11 +234,10 @@ abstract class P2IconFactory
 	public const WHITESMOKE            = 'whitesmoke';
 	public const YELLOWGREEN           = 'yellowgreen';
 
-	/**
-	 * Subclasses must set this to 'bi', 'ec' or 'fi'
-	 * @var string
-	 */
-	protected static string $cssPrefix;
+	protected static function buildSizeClass(int $size): string
+	{
+		return static::$sizePrefix . '-' . $size;
+	}
 
 	/**
 	 * Creates a new P2Icon
@@ -240,18 +248,24 @@ abstract class P2IconFactory
 	 */
 	public static function icon(string $name, $options = []): P2Icon
 	{
-		switch (static::$cssPrefix) {
-			case 'bi':
-				return new P2BootstrapIcon(static::$cssPrefix, $name, $options);
-			case 'ec':
-				return new P2EmojiIcon(static::$cssPrefix, $name, $options);
-			case 'fi':
-				return new P2FlagIcon(static::$cssPrefix, $name, $options);
-			default:
-				throw new InvalidArgumentException(
-					"Unknown cssPrefix Ò" . static::$cssPrefix . "Ó, expected 'bi', 'ec' or 'fi'."
-				);
+		$assetClass = static::assetClass();
+		$assetClass::register(Yii::$app->view);
+
+		$iconClass = static::iconClass();
+
+		$icon = new $iconClass(
+			static::$cssPrefix,
+			static::$sizePrefix,
+			$name, $options
+		);
+
+		$size = static::$defaultSize;
+
+		if ($size !== null && $size >= 1 && $size <= 6) {
+			$icon->size($size);
 		}
+
+		return $icon;
 	}
 
 	/**
@@ -270,21 +284,9 @@ abstract class P2IconFactory
 	 * @param array $options = []
 	 * @return P2BootstrapIcon|P2EmojiIcon|P2FlagIcon
 	 */
-	public static function block(P2Icon $icon, bool $circle = true, array $options = []): P2IconBlock
-	{
-		return new P2IconBlock($circle, $icon, $options);
-	}
-
-	/**
-	 * Creates a new P2IconBlock as a circle containing a P2Icon
-	 *
-	 * @param P2Icon $icon
-	 * @param array $options = []
-	 * @return P2BootstrapIcon|P2EmojiIcon|P2FlagIcon
-	 */
 	public static function circle(P2Icon $icon, array $options = []): P2IconBlock
 	{
-		return new P2IconBlock($icon, true, $options);
+		return new P2IconBlock(true, $icon, $options);
 	}
 
 	/**
@@ -305,7 +307,7 @@ abstract class P2IconFactory
 	 */
 	public static function square(P2Icon $icon, array $options = []): P2IconBlock
 	{
-		return new P2IconBlock($icon, true, $options);
+		return new P2IconBlock(false, $icon, $options);
 	}
 
 	/**
@@ -316,4 +318,8 @@ abstract class P2IconFactory
 	{
 		return static::square($icon, $options);
 	}
+
+
+
+
 }

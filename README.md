@@ -49,6 +49,14 @@ to the requires section of your `composer.json` file & P2Y2Things will be instal
 
 A kitchen-sink full of CSS & JS resources wrapped as Yii2 AssetBundles. These are convenient ways to load a bunch of CSS & JS goodies. These assets use official CDNs whenever possible.
 
+## ☕️ Buy me a coffee
+
+If my work helps you earn a living, saves you time on a paid project, or becomes part of something you sell, please consider [💛 buying me a coffee](https://buymeacoffee.com/p_squared).
+
+It’s a small way to give something back and help me keep useful bits coming. No obligation — I’m glad the work is useful to you.
+
+Over the years, I’ve had lovely messages from people using my work in projects far bigger than my own. It’s a pleasure to know these useful bits find a life beyond what I built them for.
+
 --
 
 

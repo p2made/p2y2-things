@@ -4,6 +4,8 @@
  *
  * Yii2 asset for Simple Datatables
  * https: https://github.com/fiduswriter/simple-datatables/
+ * Docs: https://fiduswriter.github.io/simple-datatables/documentation/
+ * Demos: https://fiduswriter.github.io/simple-datatables/demos/
  *
  * @author Pedro Plowman
  * @copyright Copyright &copy; Pedro Plowman, 2025

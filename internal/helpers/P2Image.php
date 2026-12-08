@@ -48,8 +48,7 @@ abstract class P2Image extends P2Icon
 	 */
 	public function __construct(string $cssPrefix, string $sizePrefix, string $src, ?string $name = null, array $options = [])
 	{
-		$this->cssPrefix  = $cssPrefix;
-		$this->sizePrefix = $cssPrefix;
+		$this->sizePrefix = $sizePrefix;
 
 		$options['alt'] ??= '';
 

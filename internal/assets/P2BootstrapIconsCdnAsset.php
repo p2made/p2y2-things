@@ -52,14 +52,14 @@ class P2BootstrapIconsCdnAsset extends AssetBundle
 {
 	public $sourcePath = null;
 
-	public $baseUrl = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font';
+	public $baseUrl = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font';
 
 	public $css = [
 		'bootstrap-icons.css',
 	];
 
 	public $cssOptions = [
-		'integrity' => 'sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD',
+		'integrity' => 'sha384-4dDVqFXqo6x4FK1oShAJhyqDCxAdfIi+HIlq/A7PaZFeN4LQEs1pnAocMtsPQceu',
 		'crossorigin' => 'anonymous',
 	];
 
